@@ -1,0 +1,10 @@
+/* --- 戦いの速さ・オート・作戦 ---
+   おまかせ＝このターンだけ任せる。オート＝切るまでずっと任せる（次の戦いにも続く） */
+const TCN = ['バランス', '攻め', '守り', 'MP節約'], TCD = ['ほどよく技を使う', '強い技をどんどん使う', '早めに回復し、危ない時は防御する', '弱点の時だけ技を使う'];
+{ const a0 = aiAct; aiAct = u => { const k = G.opt.tc || 0, A = alive(B.al), S = u.sk.filter(s => u.mp >= s.mp), F = alive(B.en), t = B.tg?.hp > 0 ? B.tg : F.slice().sort((a, b) => a.hp - b.hp)[0]; if (!k || !t) return a0(u);
+  const heal = S.filter(s => s.fx === 'heal').sort((a, b) => b.pw - a.pw)[0], low = q => A.some(a => a.hp < a.mhp * q);
+  if (k === 2) { if (heal && low(.7)) return { s: heal }; if (u.hp < u.mhp * .3 && A.length > 1 && !u.hz) return { gd: 1 }; const g = S.find(s => s.fx === 'guard' || s.fx === 'buff'); if (g && B.rd % 4 === 1 && Math.random() < .5) return { s: g }; return a0(u); }
+  if (heal && low(.35)) return { s: heal }; if (F.some(bRule)) return { at: 1, t };
+  const v = s => ['phys', 'mag', 'multi', 'pierce', 'drain', 'poison', 'stun'].includes(s.fx) ? s.pw * (s.fx === 'multi' ? 2.7 : 1) * (s.all ? F.length : 1) * elM(s.el, t.el) * (s.fx === 'mag' ? u.mg : u.at) : 0, P = (k === 3 ? S.filter(s => elM(s.el, t.el) > 1) : S).sort((a, b) => v(b) - v(a))[0]; return P && v(P) > u.at * (k === 1 ? .9 : 1.1) ? { s: P, t } : { at: 1, t }; }; }
+const bopUI = () => { const e = $('#bop'); if (e && B) e.innerHTML = `<button class="sp${G.opt.sp > 1 ? ' on' : ''}" data-b="sp" aria-label="戦いの速さ">×${G.opt.sp}</button><button class="${B.auto ? 'on' : ''}" data-b="au" aria-pressed="${!!B.auto}">オート</button>`; };
+{ const b0 = battleUI; battleUI = () => { b0(); const st = B.en.some(u => u.stm); B.auto = G.opt.au && !st ? 1 : 0; const d = document.createElement('div'); d.id = 'bop'; $('#bt').append(d); d.onclick = e => { const b = e.target.closest('button')?.dataset.b; if (!b || !B) return; sfx('tap'); if (b === 'sp') G.opt.sp = G.opt.sp % 3 + 1; else { B.auto = B.auto ? 0 : 1; G.opt.au = B.auto; say(B.auto ? 'オート開始。もう一度押すと止まる' : 'オートを止めた。次のターンから命令できる'); if (B.auto) B.cq?.(); } bopUI(); }; bopUI(); if (G.opt.au && st) setTimeout(() => B && say('手ごわい相手だ！ オートは止めておいた'), 1300); }; }
