@@ -1,12 +1,10 @@
 /* ===== 世界のルールの持ち出し・釣り・寄り道の頼みごと ===== */
-/* --- 持ち出し：その世界のルールはいつでも働く。ほかの世界のルールも、選んで連れていける --- */
-const RUL = [['mix', '陣形', 4, '並び方で隊を強くする', 'form'], ['yok', '取りつき', 7, 'ともだちの妖怪で敵をあやつる', 'dex'], ['eat', '捕食', 11, '弱った敵を食べて技を覚える', 'prey'], ['rpg', '転職', 16, '職の力と技を使う', 'job'], ['gate', '影の兵', 19, '倒した敵を影として連れて戦う', 'shad']], ruCap = () => G.q >= 32 ? 3 : G.q >= 22 ? 2 : G.q >= 7 ? 1 : 0, ruGet = k => G.q >= RUL.find(r => r[0] === k)[2];
-const ruOn = k => !!W && (W.k === k || (G.cr || []).slice(0, ruCap()).includes(k)) && (W.k === k || ruGet(k));
+/* --- 世界のルール：世界が開いたら、そのルールはずっと、どこの世界でも使える --- */
+const RUL = [['mix', '陣形', 4, '並び方で隊を強くする', 'form', '島の敵だけが、陣を組んでくる'], ['yok', '取りつき', 7, 'ともだちの妖怪で敵をあやつる', '', '町の妖怪は、こちらにも取りついてくる'], ['eat', '捕食', 11, '弱った敵を食べて技を覚える', 'prey', '森の敵は、敵どうしでも食べあう'], ['rpg', '転職', 16, '職の力と技を使う', 'job', '王国の敵には、職をもつ者がいる'], ['gate', '影の兵', 19, '倒した敵を影として連れて戦う', 'shad', '門の戦いは、敵の増援が次々に来る']], ruGet = k => !!G && G.q >= RUL.find(r => r[0] === k)[2];
+const ruOn = k => !!W && ruGet(k);
 function ruleMenu() {
-  const c = ruCap(), on = (G.cr || []).slice(0, c);
-  sheet('世界のルール', `<p>世界ごとに、そこだけの戦い方がある。その世界にいる間はいつでも使える。${c ? `さらに<b>${c}つまで</b>、ほかの世界へ持っていける。` : 'もう少し進むと、ほかの世界へ持っていけるようになる。'}</p>${RUL.map(([k, n, q, d, m]) => { const op = ruGet(k), h = W?.k === k, s = on.includes(k); return `<div class="tw" style="--c:${KT[k].c}"><b>${op ? n : '？？？'}${h ? '<span class="tg" style="--c:#1a9a5a">この世界のルール</span>' : s ? '<span class="tg" style="--c:#e8681c">持ち出し中</span>' : ''}</b><small>${KT[k].w}${op ? '：' + d : '（物語を進めると開く）'}</small>${op ? `<div class="rw">${c ? btn('ruc:' + k, s ? '置いていく' : '持っていく', s ? '' : 'go') : ''}${m === 'dex' ? '' : btn('rum:' + m, '中を見る', 's')}</div>` : ''}</div>`; }).join('')}<p>${c < 3 ? `持っていける数は、物語を進めると増える（今 ${c}つ、最大3つ）。` : '持っていける数は、もう最大。'}試練・闘技場・期間限定の試練では使えない。</p>`, { k: '#3a6ad8', stay: 1, keep: 1 });
+  sheet('世界のルール', `<p>世界が開くたびに、その世界の戦い方を覚える。覚えたルールは、<b>どこの世界でも、ずっと使える</b>。</p>${RUL.map(([k, n, q, d, m, h]) => { const op = ruGet(k); return `<div class="tw" style="--c:${KT[k].c}"><b>${op ? n : '？？？'}${op ? '<span class="tg" style="--c:#1a9a5a">使える</span>' : ''}</b><small>${KT[k].w}${op ? '：' + d : '（物語を進めると開く）'}</small>${op ? `<small>${h}</small>${m ? btn('rum:' + m, '中を見る', 's') : ''}` : ''}</div>`; }).join('')}<p>試練・闘技場・期間限定の試練では使えない。</p>`, { k: '#3a6ad8', stay: 1, keep: 1 });
 }
-A.ruc = k => { const c = ruCap(); if (!c || !ruGet(k)) return; let L0 = (G.cr || []).slice(0, c); if (L0.includes(k)) L0 = L0.filter(x => x !== k); else { if (L0.length >= c) { const o = L0.shift(); toast(`「${RUL.find(r => r[0] === o)[1]}」と入れかえた`); } L0.push(k); } G.cr = L0; sfx('make'); save(); ruleMenu(); };
 A.rum = m => { stackS.push(ruleMenu); ({ form: formMenu, prey: preyMenu, job: jobMenu, shad: shadMenu })[m](); };
 MNU.push(['rule', '世界のルール', '#3a6ad8', 4]);
 /* --- 釣り --- */
