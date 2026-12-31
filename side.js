@@ -6,7 +6,7 @@ function ruleMenu() {
   sheet('世界のルール', `<p>世界が開くたびに、その世界の戦い方を覚える。覚えたルールは、<b>どこの世界でも、ずっと使える</b>。</p>${RUL.map(([k, n, q, d, m, h]) => { const op = ruGet(k); return `<div class="tw" style="--c:${KT[k].c}"><b>${op ? n : '？？？'}${op ? '<span class="tg" style="--c:#1a9a5a">使える</span>' : ''}</b><small>${KT[k].w}${op ? '：' + d : '（物語を進めると開く）'}</small>${op ? `<small>${h}</small>${m ? btn('rum:' + m, '中を見る', 's') : ''}` : ''}</div>`; }).join('')}<p>試練・闘技場・期間限定の試練では使えない。</p>`, { k: '#3a6ad8', stay: 1, keep: 1 });
 }
 A.rum = m => { stackS.push(ruleMenu); ({ form: formMenu, prey: preyMenu, job: jobMenu, shad: shadMenu })[m](); };
-MNU.push(['rule', '世界のルール', '#3a6ad8', 4]);
+MNU.push(['rule', '世界のルール', '#3a6ad8', 7]);
 /* --- 釣り --- */
 /* [id, 名前, めずらしさ1〜4, 最小cm, 最大cm, 色, 時間, 天気] */
 const FISH = {

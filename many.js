@@ -51,7 +51,7 @@ function herdMenu() {
   const e = $('#hdq'); if (e) e.onchange = () => { herdMenu.q = e.value.trim(); herdMenu(); };
 }
 A.hdk = k => { hdK = k; herdMenu(); }; A.hdc = async mi => { const m = MOI[hdK][+mi], c = Math.round(hdC(hdK)); if (G.hd?.k === hdK && G.hd.m === m.mi && G.hd.d === G.day) return toast('もう来ている'); if (G.gold < c) return toast('Gが足りない'); if (!await ask(`「${m.n}」の群れを呼ぶ？`, `${fmt(c)}Gを使う。今日のあいだ、${KT[hdK].w}に現れる。`, '笛を吹く')) return; if (G.gold < c) return; G.gold -= c; G.hd = { k: hdK, m: m.mi, d: G.day }; cnt('hdc'); sfx('make'); save(); if (W?.id === hdK) popu(); herdMenu(); };
-MNU.push(['herd', '群れと呼び笛', '#c8602a', 2]);
+MNU.push(['herd', '群れと呼び笛', '#c8602a', 7]);
 /* --- 出会いガチャ：毎週、来る人が入れかわる --- */
 const wkI = () => Math.floor((nowD().getTime() / 864e5 + 3) / 7); { const all = MWK.flatMap(k => PPL[k]), hi = all.filter(i => SP[i].r >= 5), lo = all.filter(i => SP[i].r < 5); GACHA.hit = { n: '出会いガチャ', m: 'n', c: '#e0709a', pity: 25, wk: 1, get pool() { const w = wkI(); return Array.from({ length: 18 }, (_, i) => lo[(w * 18 + i) * 101 % lo.length]); }, get top() { const w = wkI(); return [0, 1, 2].map(i => hi[(w * 3 + i) * 37 % hi.length]); } }; }
 const ownN = f => { let n = 0; for (const i in G.dex) if (G.dex[i]?.o && SP[i] && f(SP[i])) n++; return n; }, isH = d => d.hm ?? d.look.a === 'human', DXH = DEX.filter(isH).length, DXM = DEX.length - DXH;
