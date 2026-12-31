@@ -33,7 +33,7 @@ function unit(u, w = W?.k) {
   const hp = Math.round((46 * z[0] * k + F.hp) * (1 + (T.hp || 0))), mp = Math.round((22 + m.lv * 1.1 + r * 5 + F.mp) * (1 + (T.mp || 0))); let sk = H ? [{ n: '特典・一刀', fx: 'phys', pw: 1.8, mp: 6, el: 'li' }, { n: '特典・光嵐', fx: 'mag', pw: 1.35, mp: 12, all: 1, el: 'li' }] : spSkills(d).concat(cvSkill(d, w) || []); sk = sk.concat(S, m.sk || []);
   return { u: H ? 'u' : m.id, H, n: H ? G.name : nmOf(m), d, el: d.el, r, rr: Math.floor(r), lv: m.lv, hp, mhp: hp, mp, mmp: mp, at: (13 * z[1] * k + F.at) * (1 + (T.at || 0)), df: (10 * z[2] * k + F.df) * (1 + (T.df || 0)), mg: (13 * z[3] * k + F.mg) * (1 + (T.mg || 0)), sp: (10 * z[4] * (1 + m.lv * .02) + F.sp) * (1 + (T.sp || 0)), cr: .05 + (T.cr || 0), T, sk, st: [] };
 }
-const powr = u => { const x = unit(u); return Math.round(x.hp / 4 + (x.at + x.mg) * 1.3 + x.df); };
+let powr = u => { const x = unit(u); return Math.round(x.hp / 4 + (x.at + x.mg) * 1.3 + x.df); };
 function foe(e) { const d = SP[e.id], r = e.rk ?? d.r, z = RO[d.ro][1], k = pwr(r * .78) * (1 + .085 * (e.lv - 1)), M0 = !!d.mt, b = e.boss || 0, dm = e.dm || 1, hp = Math.round(46 * z[0] * k * (b ? b : 1) * dm) * (M0 ? 0 : 1) + (M0 ? 4 + r : 0); return { foe: 1, n: d.n, d, id: e.id, col: e.col, el: d.el, r, rr: r, lv: e.lv, hp, mhp: hp, mp: 999, mmp: 999, at: 12 * z[1] * k * (1 + (dm - 1) * .5), df: 10 * z[2] * k * (M0 ? 60 : 1), mg: 12 * z[3] * k * (1 + (dm - 1) * .5), gm: e.lv >= 14 ? d.gm : null, shb: 3, sp: 10 * z[4] * (1 + e.lv * .02) * (M0 ? 3 : 1), cr: .04, T: {}, sk: spSkills(d), st: [], metal: M0, boss: b, e }; }
 /* --- 仲間を増やす --- */
 function newMon(sp, lv = 1, o = {}) { const m = { id: G.id++, sp, lv, xp: 0, pl: 0, ev: 0, pt: (lv - 1) * 3, bd: {}, sk: [], eq: {}, disk: [], ...o }; return m; }
