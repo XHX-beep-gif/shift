@@ -143,7 +143,7 @@ const SPF = { blob: 'mochi', beast: 'kiba', bird: 'hane', dragon: 'kiba', therop
 /* ===== 素材・鍵・ディスク・錬金 ===== */
 const MT = { wood: ['木材', '#9a6a3a'], stone: ['石材', '#8a8a86'], herb: ['薬草', '#4aa84a'], hide: ['獣の皮', '#b88a5a'], iron: ['鉄', '#6a7a8a'], crys: ['魔晶', '#8a5ae0'], star: ['星くず', '#f0b81c'], ms: ['銀片', '#a8b8c8'], gd: ['金片', '#f0b81c'], wh: ['白金の芯', '#5ad0e0'] };
 const KR = ['銅', '銀', '金', '虹'], KRC = ['#b8743a', '#a8b4bc', '#e8a81c', '#e8457a'];
-const KEYT = { mix: 'まるまる', rpg: '王道', eat: '大喰らい', gate: '門', drift: '漂流', metal: 'メタル', gold: 'ゴールド', plat: '白金' };
+const KEYT = { mix: 'まるまる', rpg: '王道', eat: '大喰らい', gate: '門', drift: '漂流', metal: 'メタル', gold: 'ゴールド', plat: '白金', yok: 'ひぐれ' };
 const DISK = {
   kai: { n: '会心の盤', s: '赤', d: '会心率 +15%', tr: { cr: .15 } }, ren: { n: '連打の盤', s: '赤', d: '技「連打」を使える', sk: { n: '連打', fx: 'multi', pw: .6, mp: 6, el: 'mu' } },
   iya: { n: '癒しの盤', s: '緑', d: '毎ターンHP 6%回復', tr: { reg: .06 } }, ine: { n: '祈りの盤', s: '緑', d: '技「大いなる癒し」を使える', sk: { n: '大いなる癒し', fx: 'heal', pw: 1.3, mp: 12, all: 1, el: 'li' } },
