@@ -34,6 +34,8 @@ const mesh = (g, sh = 1) => { const m = new T3.Mesh(g, matT); m.castShadow = !!s
 /* --- 登場物 --- */
 function ent(o, x, z) { o.x = x; o.z = z; if (o.obj) { o.obj.position.set(x, W.h(x, z), z); scene.add(o.obj); } ents.push(o); return o; }
 const npcLook = i => L('human', ['#e87a5a', '#5a8ad8', '#5ab07a', '#d8a83a', '#a86ac8', '#4a6a7a'][i % 6], ['#ffe0c8', '#f4c8a0', '#c88a60'][i % 3], ['#4a5a70', '#e8c04a', '#c0405a'][i % 3], { eye: 'o', hair: ['#4a3028', '#2a2a34', '#c88a3a', '#e8e0d0', '#a04a3a'][i % 5], hs: i % 4, robe: i % 3 === 0 ? 1 : 0, fem: i % 2 });
+/* 建物として扱う：カメラが中に入らず、手前に寄る */
+const tallC = (x, z, hw, hd, ry) => { const c = cols.at(-1); if (c && c[0] === x && c[1] === z) cols[cols.length - 1] = [x, z, Math.max(hw, hd), 1, hw, hd, Math.cos(ry), Math.sin(ry)]; };
 const npc = (n, l, x, z, a, ry, tx = '話す') => { const o = makeMon(typeof l === 'number' ? npcLook(l) : l); o.rotation.y = ry ?? Math.atan2(-x, -z); cols.push([x, z, .5]); return ent({ t: 'npc', n, obj: o, a, tx, r: 2.6 }, x, z); };
 const stat = (n, g, x, z, a, tx, r = 3, ry = 0, cr = 1, s = 1) => { const m = mesh(g); m.rotation.y = ry; m.scale.setScalar(s); if (cr) cols.push([x, z, cr]); return ent({ t: 'obj', n, obj: m, a, tx, r }, x, z); };
 function swirl(c, x, z, y = 1.75) { const m = new T3.Mesh(new T3.CircleGeometry(1.35, 24), new T3.MeshBasicMaterial({ color: lc(c), transparent: true, opacity: .75, side: T3.DoubleSide })); m.position.set(x, W.h(x, z) + y, z); scene.add(m); return m; }
