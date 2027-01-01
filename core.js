@@ -15,7 +15,7 @@ function monLook(m, w) { const d = SP[m.sp]; let l = m.cc ? { ...d.look, c: m.cc
 const eqOf = (u, s) => u.eq?.[s] ? G.eq.find(e => e.id === u.eq[s]) : null, soulOf = id => G.souls.find(s => s.id === id), diskOf = id => G.disks.find(d => d.id === id);
 /* --- 能力値（書は1ポイントごとに少しずつ伸びる） --- */
 const BPT = { pow: { at: .006 }, def: { df: .005, hp: .004 }, mag: { mg: .006 } };
-const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + SP[m.sp].r * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5 + (m.as || 0) * 12) + (m.lb || 0) * 4; let pwr = r => Math.pow(1.5, r);
+const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + (SP[m.sp].r + (m.hr || 0)) * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5 + (m.as || 0) * 12) + (m.lb || 0) * 4; let pwr = r => Math.pow(1.5, r);
 const add = (T, o, k = 1) => { for (const i in o) if (typeof o[i] === 'number') T[i] = (T[i] || 0) + o[i] * k; };
 function traits(u, w) {
   const T = {}, S = []; for (const b in BOARD) { add(T, BPT[b], u.bd?.[b] || 0); BOARD[b][1].forEach(([n, o]) => { if ((u.bd?.[b] || 0) >= n) o.sk ? S.push(o.sk) : add(T, o); }); }
@@ -25,7 +25,7 @@ function traits(u, w) {
   if (w === 'rpg') add(T, { at: .12, df: .12 }); if (w === 'gate') add(T, { cr: .12 }); if (w === 'mix') add(T, { sc: .06 }); if (w === 'eat') add(T, { vam: .08 }); return { T, S, E };
 }
 const cvSkill = (d, w) => { if (!w || w === d.k || !CV[w]) return null; const s = RSK[d.ro][0]; return { n: CV[w].f[d.ro] + 'の技', fx: s[0], pw: s[1] * 1.3, mp: s[2] + 3, all: d.ro === 'mage' || d.ro === 'heal' ? 1 : 0, el: d.el, cv: 1 }; };
-let uRank = m => Math.min(maxR(), SP[m.sp].r + (m.ev || 0) + (m.rkx || 0) + ((m.disk || []).some(i => diskOf(i)?.k === 'sho') ? 1 : 0));
+let uRank = m => Math.min(maxR(), SP[m.sp].r + (m.hr || 0) + (m.ev || 0) + (m.rkx || 0) + ((m.disk || []).some(i => diskOf(i)?.k === 'sho') ? 1 : 0));
 function unit(u, w = W?.k) {
   const H = u === 'u' || u === G.hero, m = H ? G.hero : u, d = H ? { ro: 'atk', el: 'li', k: 'isk' } : SP[m.sp], { T, S, E } = traits(m, w), r = H ? 5 + chap() * .42 + G.rk.length * .5 + hqN() * .6 : uRank(m), z = H ? [1.25, 1.15, 1.1, 1.15, 1.2] : RO[d.ro][1], k = pwr(r) * (1 + .085 * (m.lv - 1)) * (1 + (m.pl || 0) * .015) * (1 + (m.ev || 0) * .12);
   if (T.low && r <= 3) add(T, { at: T.low, df: T.low, mg: T.low, sp: T.low, hp: T.low }); if (T.hi && r >= 5) add(T, { at: T.hi, mg: T.hi }); if (m.path) add(T, { mo: { at: .15 }, ken: { mg: .15 }, go: { df: .15, hp: .1 } }[m.path], m.ev);
@@ -48,7 +48,7 @@ const BOSSID = ['glato', 'zetsu', 'gaou', 'ootokei', 'kaosu', 'mugenou', 'ryuou'
 const allSk = m => { const s = spSkills(SP[m.sp]).concat(m.sk || [], m.anc || []), n = new Set(); return s.filter(x => !n.has(x.n) && n.add(x.n)); };
 /* はじめての配合だけは、親も手元に残る（最初の相棒と、いきなり別れないように） */
 const brFr = () => G.q <= 3 && !G.cnt.breed && !G.allm;
-function breed(a, b, id, sk) { const c = newMon(id, 1, { pl: Math.max(a.pl, b.pl) + 1 + Math.floor((a.lv + b.lv) / 40), sk: sk.slice(0, 4), par: [a.sp, b.sp], col: a.col && b.col }); c.anc = allSk(a).concat(allSk(b)).filter((s, i, A) => A.findIndex(x => x.n === s.n) === i).slice(0, 24); if (brFr()) c.pl = 1; else [a, b].forEach(p => { ['w', 'a', 'c'].forEach(s => p.eq[s] = null); drop(p); }); join(c); (G.brd ||= {})[id] = 1; cnt('breed'); return c; }
+function breed(a, b, id, sk) { const k0 = kids(a, b).find(x => x.id === id), c = newMon(id, 1, { ...(k0?.hr ? { hr: k0.hr } : {}), pl: Math.max(a.pl, b.pl) + 1 + Math.floor((a.lv + b.lv) / 40), sk: sk.slice(0, 4), par: [a.sp, b.sp], col: a.col && b.col }); c.anc = allSk(a).concat(allSk(b)).filter((s, i, A) => A.findIndex(x => x.n === s.n) === i).slice(0, 24); if (brFr()) c.pl = 1; else [a, b].filter(p => !isH(SP[p.sp])).forEach(p => { ['w', 'a', 'c'].forEach(s => p.eq[s] = null); drop(p); }); join(c); (G.brd ||= {})[id] = 1; cnt('breed'); return c; }
 /* --- 名付け進化 --- */
 const PTH = { mo: ['猛', '攻撃が伸びる', ['猛き', '覇の']], ken: ['賢', '魔力が伸びる', ['賢き', '叡智の']], go: ['護', '守りとHPが伸びる', ['護りの', '不落の']] };
 const evCost = m => Math.round(45 * Math.pow(2.1, m.ev || 0) * (1 + SP[m.sp].r * .35) * (G.gift === 'name' ? .7 : 1)), evLv = m => [8, 22, 40][m.ev || 0];

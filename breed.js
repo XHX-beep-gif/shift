@@ -4,24 +4,27 @@ const bdBi = d => d._bi ??= d.nw === 3 ? d.bi : (() => { const t = clamp(szOf(d)
 const bdMo = d => d._mo ??= d.m || (() => { const k = MOI[d.k] ? d.k : MWK[hs2(d.id) % MWK.length], L = MOI[k].filter(m => m.el === d.el), M = L.length ? L : MOI[k]; return M[hs2(d.id) % M.length]; })();
 const mkId = (m, bi) => `w${m.k[0]}${String(m.mi).padStart(2, '0')}b${bi}`, tB = [0, 1, 2, 3].map(t => BODS.map((b, i) => i).filter(i => BODS[i].t === t));
 const BRH = new Set(BR.flatMap(([x, y]) => [x, y]).filter(i => SP[i] && isH(SP[i]))), OLD = {}; DEX.forEach(d => { if (d.nw !== 3 && !isH(d) && !d.mt && !BOSSID.includes(d.id) && d.r < 8) (OLD[d.k + d.r] ||= []).push(d.id); });
-/* 人は、特別な組み合わせがある人だけが力を貸せる */
-const canB = m => !isH(SP[m.sp]) || BRH.has(m.sp);
+/* 人は、モンスターを相手にえらぶと「手伝い」になる。手伝った人は、旅立たずに残る */
+const canB = m => !!SP[m.sp];
+/* 親の格：生まれつきのランク（受けついだ分もふくむ）。子は、これに見合うランクで生まれる */
+const bR0 = m => Math.min(7, SP[m.sp].r + (m.hr || 0)), bOLD = (k, r) => OLD[k + r] || ['mix', 'yok', 'eat', 'rpg', 'gate'].map(q => OLD[q + r]).find(Boolean);
 /* 親のレベルの条件は、なし（lk はいつも0） */
 const bNeed = (d, A, B0) => { const u = d.r - Math.max(A.r, B0.r); return u <= 0 ? 20 : u === 1 ? 24 + d.r * 4 : u === 2 ? 40 + d.r * 6 : 60 + u * 12; };
 /* SSより上の親どうしなら、塔の主が生まれることがある */
 const KW = { tp: ['頂', '#2a2452'], sp: ['特別', '#c0392b'], mx: ['かけ合わせ', '#1f7fc4'], up: ['進化', '#b8600a'], fm: ['一族', '#2f8a4e'], rk: ['ランク上', '#7a3ab8'], ch: ['変わり種', '#b83a7a'], eq: ['親と同じ', '#566a74'] };
 kids = (a, b) => {
-  const A = SP[a.sp], B0 = SP[b.sp], o = [], sum = a.lv + b.lv, ad = (id, w, nd) => { const d = SP[id]; if (!d || o.some(x => x.id === id)) return; const n = nd ?? bNeed(d, A, B0); o.push({ id, w, nd: n, lk: 0, nw: G.dex[id]?.o ? 0 : 1 }); };
+  const A = SP[a.sp], B0 = SP[b.sp], o = [], sum = a.lv + b.lv, ra = bR0(a), rb = bR0(b), hh = isH(A) !== isH(B0), rm = isH(A) ? rb : ra, av = hh ? Math.max(rm, Math.min(Math.round((ra + rb) / 2), rm + 1)) : Math.round((ra + rb) / 2 + .01), ad = (id, w, nd) => { const d = SP[id]; if (!d || o.some(x => x.id === id)) return; const n = nd ?? bNeed(d, A, B0), T = d.r > 7 ? d.r : w === 'eq' ? id === a.sp ? ra : rb : Math.min(7, w === 'up' ? av + 1 : w === 'ch' ? av - 1 : w === 'rk' ? Math.max(ra, rb) + 1 : av), rk = Math.max(d.r, T); o.push({ id, w, nd: n, lk: 0, nw: G.dex[id]?.o ? 0 : 1, rk, hr: rk - d.r }); };
   BR.forEach(([x, y, z]) => { if ((x === a.sp && y === b.sp) || (y === a.sp && x === b.sp)) ad(z, 'sp', 20); });
   if (!isH(A) && !isH(B0)) {
     const [P, Q] = [A, B0].sort((x, y) => x.id < y.id ? -1 : 1), h = hs2(P.id + '+' + Q.id), mp = bdMo(P), mq = bdMo(Q), bp = bdBi(P), bq = bdBi(Q), t = Math.max(BODS[bp].t, BODS[bq].t), nt = Math.min(3, t + 1), same = (id, d) => id === d.id;
     [[mp, bq], [mq, bp]].forEach(([m, i]) => { const id = mkId(m, i); if (!same(id, P) && !same(id, Q)) ad(id, 'mx'); });
     [P, Q].forEach(d => { if (d.fam && d.gt !== 'h') { const n = DEX.find(x => x.fam === d.fam && x.st === d.st + 1); if (n) ad(n.id, 'fm'); } });
     ad(mkId(mp, tB[nt][h % tB[nt].length]), 'up'); ad(mkId(mq, tB[nt][(h >>> 5) % tB[nt].length]), 'up');
-    const r = Math.min(7, Math.max(Math.min(A.r, 7), Math.min(B0.r, 7)) + 1), L = OLD[P.k + r] || OLD[Q.k + r]; if (L) ad(L[(h >>> 3) % L.length], 'rk');
+    const r = Math.min(7, Math.max(ra, rb) + 1), L = OLD[P.k + r] || OLD[Q.k + r] || bOLD(P.k, r); if (L) ad(L[(h >>> 3) % L.length], 'rk');
     { const u = Math.min(uRank(a), uRank(b)), R = Math.min(21, u + 1); if (u >= 8) ad(TOP[R][(h >>> 2) % TOP[R].length], 'tp', 120 + (R - 9) * 6); }
     const k = (h >>> 7) % 2 ? mp.k : mq.k, c = MOI[k][(mp.mi + mq.mi + 1 + (h >>> 4) % 9) % 62]; ad(mkId(c, (h >>> 6) % 2 ? bp : bq), 'ch');
   }
+  if (hh) { const H = isH(A) ? A : B0, M = isH(A) ? B0 : A, h = hs2(H.id + '+' + M.id), mh = bdMo(H), mm = bdMo(M), bm = bdBi(M), t = BODS[bm].t, nt = Math.min(3, t + 1); [[mh, bm, 'mx'], [mh, tB[nt][h % tB[nt].length], 'up'], [mm, tB[nt][(h >>> 5) % tB[nt].length], 'up'], [MOI[mh.k][(mh.mi + mm.mi + 1 + (h >>> 4) % 9) % 62], bm, 'ch']].forEach(([m, i, w]) => { const id = mkId(m, i); if (id !== M.id) ad(id, w); }); if (M.fam && M.gt !== 'h') { const n = DEX.find(x => x.fam === M.fam && x.st === M.st + 1); if (n && !isH(n)) ad(n.id, 'fm'); } }
   /* 何も生まれない組み合わせは作らない：いちばん条件のやさしい1体は、かならず生まれる */
   if (o.length && o.every(k => k.lk)) { const k = o.slice().sort((x, y) => x.nd - y.nd || SP[x.id].r - SP[y.id].r)[0]; k.lk = 0; k.nd = 20; }
   if (!isH(A)) ad(a.sp, 'eq', 20); if (!isH(B0)) ad(b.sp, 'eq', 20); return o;
@@ -32,13 +35,13 @@ const bPar = (m, s) => `<button class="bpk" data-a="bp:${s}" style="--c:${m ? rk
 brdV = () => {
   const a = mo(bA), b = mo(bB); let h = `<div class="bpr">${bPar(a, 'A')}<i>×</i>${bPar(b, 'B')}</div>`, ft = '';
   if (a && b) {
-    const K0 = kids(a, b), ok = K0.filter(k => !k.lk); if (!K0.length) { h += '<p class="bad">この組み合わせからは生まれない。人は、特別な相手がいる時だけ力を貸せる。</p>'; return sheet('配合', h, { keep: 1, stay: 1, k: '#e0604a' }); }
+    const K0 = kids(a, b), ok = K0.filter(k => !k.lk); if (!K0.length) { h += '<p class="bad">この組み合わせからは生まれない。人どうしでは生まれないので、もう1体はモンスターをえらぼう。</p>'; return sheet('配合', h, { keep: 1, stay: 1, k: '#e0604a' }); }
     if (!K0.some(k => k.id === bK)) { bK = (ok.find(k => k.nw) || ok[0] || K0[0]).id; bAll = 0; } const c = K0.find(k => k.id === bK), d = SP[bK], S0 = allSk(a).concat(allSk(b)).filter((s, i, L0) => L0.findIndex(x => x.n === s.n) === i), sum = a.lv + b.lv;
-    h += `<h4>生まれる子をえらぶ<small class="sr">新しい子 ${K0.filter(k => k.nw).length}体</small></h4><div class="bkg">${K0.map(k => { const q = SP[k.id]; return `<button class="bkc${k.lk ? ' lk' : ''}" data-a="bk:${k.id}" aria-pressed="${bK === k.id}"><i class="bkw" style="background:${KW[k.w][1]}">${KW[k.w][0]}</i>${k.nw ? '<i class="bkn">NEW</i>' : ''}${thumb(q.look)}<b>${q.n}</b><small>${rkB(q.r, q)}${szB(szOf(q))}${elB(q.el)}</small>${k.lk ? `<small class="bkl">合計Lv${k.nd}から</small>` : ''}</button>`; }).join('')}</div>`;
+    h += `<h4>生まれる子をえらぶ<small class="sr">新しい子 ${K0.filter(k => k.nw).length}体</small></h4><div class="bkg">${K0.map(k => { const q = SP[k.id]; return `<button class="bkc${k.lk ? ' lk' : ''}" data-a="bk:${k.id}" aria-pressed="${bK === k.id}"><i class="bkw" style="background:${KW[k.w][1]}">${KW[k.w][0]}</i>${k.nw ? '<i class="bkn">NEW</i>' : ''}${thumb(q.look)}<b>${q.n}</b><small>${rkB(k.rk, k.hr ? undefined : q)}${szB(szOf(q))}${elB(q.el)}</small>${k.lk ? `<small class="bkl">合計Lv${k.nd}から</small>` : ''}</button>`; }).join('')}</div>`;
     h += `<div class="card"><b>${d.n}</b>　<small>${RO[d.ro][0]}・${szB(szOf(d))}${SZT[szOf(d)]}</small><p>${d.eco}</p>${c.lk ? `<p class="bad">親のレベルの合計が${c.nd}になると生まれる（今は${sum}）。</p>` : ''}</div>`;
     h += `<h4>受けつぐ技<small class="sr">${bS.length}／4</small></h4><div class="rw">${btn('bau', 'おまかせで選ぶ')}${bS.length ? btn('bcl', '選び直す') : ''}</div><div class="bsk">${S0.slice().sort((x, y) => bS.includes(y.n) - bS.includes(x.n)).slice(0, bAll ? 99 : 8).map(s => `<button data-a="bs:${esc(s.n)}" aria-pressed="${bS.includes(s.n)}"><b>${esc(s.n)}</b><small>${skD(s)}</small></button>`).join('')}</div>${S0.length > 8 && !bAll ? btn('bal', `技をもっと見る（あと${S0.length - 8}）`, 'w') : ''}`;
     ft = `<div class="bft">${btn('bgo', c.lk ? `合計Lv${c.nd}で生まれる` : `${d.n}を配合する`, 'go w', c.lk)}</div>`;
-  } else h += `<p>親を2体えらぶと、生まれる子の候補が出る。${brFr() ? 'はじめての1回だけは、親も手元に残る。' : '親は技を託して旅立つ。'}</p><div class="card"><b>生まれる子の決まり方</b><p>・かけ合わせ：片方の題材と、もう片方の体がまざる<br>・進化：もっと大きな姿になる<br>・一族：同じ一族の次の姿になる<br>・ランク上：親より上のランクの子<br>・特別：決まった二体だけの組み合わせ</p><p>親のレベルは、いくつでもいい。</p></div>`;
+  } else h += `<p>親を2体えらぶと、生まれる子の候補が出る。${brFr() ? 'はじめての1回だけは、親も手元に残る。' : '親は技を託して旅立つ。'}</p><div class="card"><b>生まれる子の決まり方</b><p>・かけ合わせ：片方の題材と、もう片方の体がまざる<br>・進化：もっと大きな姿になる<br>・一族：同じ一族の次の姿になる<br>・ランク上：親より上のランクの子<br>・特別：決まった二体だけの組み合わせ</p><p>子のランクは、親2体のランクに見合う高さになる。</p><p>人をえらぶと「手伝い」になる。手伝った人は、旅立たずに残る。</p><p>親のレベルは、いくつでもいい。</p></div>`;
   sheet('配合', h + ft, { keep: 1, stay: 1, k: '#e0604a' });
 };
 /* 親えらび：名前で探す・並べかえ・しぼりこみ */
