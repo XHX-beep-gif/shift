@@ -12,7 +12,7 @@ powr = u => { const x = unit(u); return Math.round(x.hp / 4 + (x.at + x.mg) * 1.
 function teamFit(P, S = []) { const a = [], b = [], sa = i => tSz(a) + mSz(mo(i)) <= TM, sb = i => tSz(b) + mSz(mo(i)) <= TM, ok = i => mo(i) && !a.includes(i) && !b.includes(i); P.forEach(i => ok(i) && (sa(i) ? a.push(i) : sb(i) && b.push(i))); S.forEach(i => ok(i) && sb(i) && b.push(i)); G.party = a; G.sub = b; }
 /* 4枠に入る中で、いちばん強い組み合わせ */
 function bestT(L) { const B0 = [[], [], [], [], []]; L.forEach(q => B0[q.z].length < 8 && B0[q.z].push(q)); let bs = [], bv = -1; [[4], [3, 1], [3], [2, 2], [2, 1, 1], [2, 1], [2], [1, 1, 1, 1], [1, 1, 1], [1, 1], [1]].forEach(p => { const n = [0, 0, 0, 0, 0], t = []; for (const z of p) { const q = B0[z][n[z]++]; if (!q) return; t.push(q); } const v = t.reduce((s, q) => s + q.v, 0); if (v > bv) { bv = v; bs = t; } }); return bs; }
-const pwL = () => G.mo.map(m => ({ i: m.id, z: mSz(m), v: powr(m) })).sort((a, b) => b.v - a.v);
+let pwL = () => G.mo.map(m => ({ i: m.id, z: mSz(m), v: powr(m) })).sort((a, b) => b.v - a.v);
 function autoTeam(sub) { let L = pwL(); if (!sub) { const a = bestT(L); G.party = a.map(q => q.i); } L = L.filter(q => !G.party.includes(q.i)); G.sub = bestT(L).map(q => q.i); }
 join = m => { const nw = see(m.sp, 1); G.mo.push(m); const z = mSz(m); if (tSz(G.party) + z <= TM) G.party.push(m.id); else if (tSz(G.sub) + z <= TM) G.sub.push(m.id); if (SP[m.sp].k === 'yok') G.medal[m.sp] = (G.medal[m.sp] || 0) + 1; return nw; };
 drop = m => { G.mo = G.mo.filter(x => x !== m); G.party = G.party.filter(i => i !== m.id); G.sub = G.sub.filter(i => i !== m.id); };
