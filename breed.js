@@ -19,7 +19,7 @@ kids = (a, b) => {
     [P, Q].forEach(d => { if (d.fam && d.gt !== 'h') { const n = DEX.find(x => x.fam === d.fam && x.st === d.st + 1); if (n) ad(n.id, 'fm'); } });
     ad(mkId(mp, tB[nt][h % tB[nt].length]), 'up'); ad(mkId(mq, tB[nt][(h >>> 5) % tB[nt].length]), 'up');
     const r = Math.min(7, Math.max(Math.min(A.r, 7), Math.min(B0.r, 7)) + 1), L = OLD[P.k + r] || OLD[Q.k + r]; if (L) ad(L[(h >>> 3) % L.length], 'rk');
-    { const u = Math.min(uRank(a), uRank(b)), R = Math.min(13, u + 1); if (u >= 8) ad(TOP[R][(h >>> 2) % TOP[R].length], 'tp', 120 + (R - 9) * 15); }
+    { const u = Math.min(uRank(a), uRank(b)), R = Math.min(21, u + 1); if (u >= 8) ad(TOP[R][(h >>> 2) % TOP[R].length], 'tp', 120 + (R - 9) * 6); }
     const k = (h >>> 7) % 2 ? mp.k : mq.k, c = MOI[k][(mp.mi + mq.mi + 1 + (h >>> 4) % 9) % 62]; ad(mkId(c, (h >>> 6) % 2 ? bp : bq), 'ch');
   }
   /* 何も生まれない組み合わせは作らない：いちばん条件のやさしい1体は、かならず生まれる */
@@ -28,13 +28,13 @@ kids = (a, b) => {
 };
 /* --- 画面 --- */
 let bQ = { q: '', s: 'lv', el: '', gz: '', rk: '', box: 0, asc: 0 }, bSide = 'A', bLim = 40, bAll = 0;
-const bPar = (m, s) => `<button class="bpk" data-a="bp:${s}" style="--c:${m ? rkC(uRank(m)) : '#9fb0b8'}">${m ? `${thumb(monLook(m, null))}<b>${esc(nmOf(m))}</b><small>${rkB(uRank(m))}${szB(mSz(m))}${elB(SP[m.sp].el)}</small><small>Lv${m.lv}${m.pl ? '　+' + m.pl : ''}</small><em>えらび直す</em>` : `<span class="bpp">＋</span><b>親${s === 'A' ? '1' : '2'}をえらぶ</b>`}</button>`;
+const bPar = (m, s) => `<button class="bpk" data-a="bp:${s}" style="--c:${m ? rkC(uRank(m)) : '#9fb0b8'}">${m ? `${thumb(monLook(m, null))}<b>${esc(nmOf(m))}</b><small>${rkB(uRank(m), SP[m.sp])}${szB(mSz(m))}${elB(SP[m.sp].el)}</small><small>Lv${m.lv}${m.pl ? '　+' + m.pl : ''}</small><em>えらび直す</em>` : `<span class="bpp">＋</span><b>親${s === 'A' ? '1' : '2'}をえらぶ</b>`}</button>`;
 brdV = () => {
   const a = mo(bA), b = mo(bB); let h = `<div class="bpr">${bPar(a, 'A')}<i>×</i>${bPar(b, 'B')}</div>`, ft = '';
   if (a && b) {
     const K0 = kids(a, b), ok = K0.filter(k => !k.lk); if (!K0.length) { h += '<p class="bad">この組み合わせからは生まれない。人は、特別な相手がいる時だけ力を貸せる。</p>'; return sheet('配合', h, { keep: 1, stay: 1, k: '#e0604a' }); }
     if (!K0.some(k => k.id === bK)) { bK = (ok.find(k => k.nw) || ok[0] || K0[0]).id; bAll = 0; } const c = K0.find(k => k.id === bK), d = SP[bK], S0 = allSk(a).concat(allSk(b)).filter((s, i, L0) => L0.findIndex(x => x.n === s.n) === i), sum = a.lv + b.lv;
-    h += `<h4>生まれる子をえらぶ<small class="sr">新しい子 ${K0.filter(k => k.nw).length}体</small></h4><div class="bkg">${K0.map(k => { const q = SP[k.id]; return `<button class="bkc${k.lk ? ' lk' : ''}" data-a="bk:${k.id}" aria-pressed="${bK === k.id}"><i class="bkw" style="background:${KW[k.w][1]}">${KW[k.w][0]}</i>${k.nw ? '<i class="bkn">NEW</i>' : ''}${thumb(q.look)}<b>${q.n}</b><small>${rkB(q.r)}${szB(szOf(q))}${elB(q.el)}</small>${k.lk ? `<small class="bkl">合計Lv${k.nd}から</small>` : ''}</button>`; }).join('')}</div>`;
+    h += `<h4>生まれる子をえらぶ<small class="sr">新しい子 ${K0.filter(k => k.nw).length}体</small></h4><div class="bkg">${K0.map(k => { const q = SP[k.id]; return `<button class="bkc${k.lk ? ' lk' : ''}" data-a="bk:${k.id}" aria-pressed="${bK === k.id}"><i class="bkw" style="background:${KW[k.w][1]}">${KW[k.w][0]}</i>${k.nw ? '<i class="bkn">NEW</i>' : ''}${thumb(q.look)}<b>${q.n}</b><small>${rkB(q.r, q)}${szB(szOf(q))}${elB(q.el)}</small>${k.lk ? `<small class="bkl">合計Lv${k.nd}から</small>` : ''}</button>`; }).join('')}</div>`;
     h += `<div class="card"><b>${d.n}</b>　<small>${RO[d.ro][0]}・${szB(szOf(d))}${SZT[szOf(d)]}</small><p>${d.eco}</p>${c.lk ? `<p class="bad">親のレベルの合計が${c.nd}になると生まれる（今は${sum}）。</p>` : ''}</div>`;
     h += `<h4>受けつぐ技<small class="sr">${bS.length}／4</small></h4><div class="rw">${btn('bau', 'おまかせで選ぶ')}${bS.length ? btn('bcl', '選び直す') : ''}</div><div class="bsk">${S0.slice().sort((x, y) => bS.includes(y.n) - bS.includes(x.n)).slice(0, bAll ? 99 : 8).map(s => `<button data-a="bs:${esc(s.n)}" aria-pressed="${bS.includes(s.n)}"><b>${esc(s.n)}</b><small>${skD(s)}</small></button>`).join('')}</div>${S0.length > 8 && !bAll ? btn('bal', `技をもっと見る（あと${S0.length - 8}）`, 'w') : ''}`;
     ft = `<div class="bft">${btn('bgo', c.lk ? `合計Lv${c.nd}で生まれる` : `${d.n}を配合する`, 'go w', c.lk)}</div>`;
