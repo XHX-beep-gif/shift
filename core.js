@@ -15,7 +15,7 @@ function monLook(m, w) { const d = SP[m.sp]; let l = m.cc ? { ...d.look, c: m.cc
 const eqOf = (u, s) => u.eq?.[s] ? G.eq.find(e => e.id === u.eq[s]) : null, soulOf = id => G.souls.find(s => s.id === id), diskOf = id => G.disks.find(d => d.id === id);
 /* --- 能力値（書は1ポイントごとに少しずつ伸びる） --- */
 const BPT = { pow: { at: .006 }, def: { df: .005, hp: .004 }, mag: { mg: .006 } };
-const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + SP[m.sp].r * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5 + (m.as || 0) * 12); let pwr = r => Math.pow(1.5, r);
+const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + SP[m.sp].r * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5 + (m.as || 0) * 12) + (m.lb || 0) * 4; let pwr = r => Math.pow(1.5, r);
 const add = (T, o, k = 1) => { for (const i in o) if (typeof o[i] === 'number') T[i] = (T[i] || 0) + o[i] * k; };
 function traits(u, w) {
   const T = {}, S = []; for (const b in BOARD) { add(T, BPT[b], u.bd?.[b] || 0); BOARD[b][1].forEach(([n, o]) => { if ((u.bd?.[b] || 0) >= n) o.sk ? S.push(o.sk) : add(T, o); }); }

@@ -25,7 +25,7 @@ robina|狩人ロビナ|rpg|3|ki|atk|human 4a8a4a f4d0b0 c89040 eye=o hair=c86a3a
 gantetsu|鍛冶屋ガンテツ|rpg|4|hi|wall|human 5a4a44 d8a080 ff8a2a eye=v beard=1 bald=1 wep=hammer sz=1.12|打つ音で、鉄の機嫌が分かるらしい。|槌を持つ大柄な職人/硬い体で仲間を守る役割/鉄を届けると力を貸してくれる|鉄の機嫌を聞く/失敗作で鐘を作る|q|変な||
 yomogi|薬師ヨモギ|rpg|2|ki|heal|human 8ab87a ffe4cc 5a7a4a eye=c hair=6a8a5a hs=1 robe=1 wep=book fem=1|苦い薬しか作れない。飴を必ず添える。|薬草かごと本の薬師/序盤から頼れる回復役/薬草を届ける頼みごとで加わる|薬の苦さを五段階で書く/おまけの飴が本体と噂|q|美しい||
 mimikku|タカラバコン|rpg|4|ya|jam|chest a8602c e0b060 ffcf3a eye=v|宝箱のふりが上手すぎて、中に本物の宝がたまった。|宝箱に化けた魔物の定番の姿/油断した冒険者をしびれさせる/古い戦場の宝にまぎれる|本物の宝を抱えて困っている/鍵を渡すと照れる|s:古戦場|変な||
-gakudan|ホネノ楽団員|rpg|3|ya|atk|skel 4a3a5a f4eee0 d8a83a wep=sword cape=1|夜の戦場跡で、終わらなかった行進曲を練習している。|骨の体で動きつづける兵士/夜の古戦場に出る定番の敵/群れると手ごわい|剣が指揮棒/肋骨で木琴をたたく|s:古戦場|怖い|夜|
+gakudan|ホネガクダン|rpg|3|ya|atk|skel 4a3a5a f4eee0 d8a83a wep=sword cape=1|夜の戦場跡で、終わらなかった行進曲を練習している。|骨の体で動きつづける兵士/夜の古戦場に出る定番の敵/群れると手ごわい|剣が指揮棒/肋骨で木琴をたたく|s:古戦場|怖い|夜|
 komori|コウモリ番|rpg|2|ya|fast|bat 5a3a6a e0b0c8 ff8a5a eye=v wing=bat|塔の見張り番。居眠りするとさかさまに落ちる。|大きな耳と羽の夜の生き物/塔のまわりを飛ぶ素早い敵/血を吸って体力を取り戻す|見張り日誌をさかさまに書く/居眠りの常習犯|s:塔のふもと|不気味|夕夜|
 harupy|カゼキリハーピ|rpg|3|li|fast|bird f0e0ff ffffff 5a8ad8 eye=v leaf=0 crown=1|風車が回る速さで、その日の機嫌が決まる。|翼と鋭い足の鳥の種族/風の強い丘を飛びまわる/連続の急降下で攻める|風車と早回しを競う/羽根で占いをする|s:風車の丘|美しい||風
 gurifo|グリフォレオ|rpg|6|li|atk|beast e0b050 fff4d8 8a4a2a eye=v wing=feather crown=0 tail=1 spike=4 sz=1.4|塔のてっぺんの景色を守る。写真を撮らせてくれる。|獅子の体と鷲の翼の聖獣/晴れた日だけ降りてくる強敵/高い攻撃と空からの一撃|決め顔を三つ持つ/たてがみが向日葵の香り|s:塔のふもと|かっこいい|朝昼|晴
@@ -74,7 +74,7 @@ tenmon|天門龍ギアナ|gate|8|li|mage|serpent f4f0ff c8b8ff ffd86a eye=v horn
 const RAWY = `
 kor|朝昼|路地||getan|ゲタノスケ|1|ki|fast|thing b07840 f4d8b0 e0405a kind=geta eye=o cheek=1|片方しかない下駄。もう片方を探して、天気を占う。|履き物に命が宿った昔ながらの妖怪/軽い音で走る素早い種族/朝の路地でよく会う低い格|転がり方で天気が分かる/相方の足音だけは聞き分ける|かわいい|
 dos|昼夕|神社||darumasa|ダルマサン|3|hi|wall|thing d8302a fff0dc f0c040 kind=daruma eye=1|にらめっこで百年負けなし。笑うと片目が入る。|倒れても起き上がる縁起物の体/どっしりした守りの種族/願いがかなうと目が増える|笑わせた人の願いを聞く/転ぶ練習を毎朝する|変な|
-his|夕夜|商店街||rajio|ラジオノ爺|3|mu|jam|thing 8a5a3a e8c890 c84a3a kind=radio eye=c|今日の番組を、四十年前の声で読みあげる。|古い家電に宿った現代の付喪神/声で相手をまどわせる/夕方の商店街で鳴っている|昔の天気予報が当たる/好きな曲の前で息をのむ|不気味|
+his|夕夜|商店街||rajio|ラジオじい|3|mu|jam|thing 8a5a3a e8c890 c84a3a kind=radio eye=c|今日の番組を、四十年前の声で読みあげる。|古い家電に宿った現代の付喪神/声で相手をまどわせる/夕方の商店街で鳴っている|昔の天気予報が当たる/好きな曲の前で息をのむ|不気味|
 iku|朝|学校||houki|ホウキ之介|2|ki|atk|thing e0b050 ffe4c8 3a5ac8 kind=broom eye=v|廊下のはしからはしまで、一息で掃く。|掃除道具が武士になった姿/まっすぐ突っこむ武闘派/朝の学校という日常の場所|ちりとりを盾と呼ぶ/落ち葉で家紋を作る|かっこいい|
 kor|昼夕|川辺||fuurin|フウリンコ|2|mi|heal|thing c8f0ff ffffff ff7a9a kind=bell eye=c cheek=1|鳴るたびに、まわりが一度だけ涼しくなる。|軒先の風鈴がそのまま体/涼しい音で仲間を癒す/川風のふく時間に会える|短冊に昨日の俳句/風がない日は自分で揺れる|美しい|
 fus|朝昼夕夜|神社||ameko|アメフリギツネ|5|mi|mage|beast f4f0ff c8d8ff 5a7ad8 eye=c tail=5 ear=1 gem=1 flame=1|天気雨の行列の先頭。傘を持たない人だけに見える。|晴れと雨の境に現れる狐/多くの尾と妖しい火/雨の日の神社だけの出会い|嫁入り行列の交通整理役/尾の先に小さな提灯|美しい|雨
@@ -82,9 +82,9 @@ zok|夕夜|路地||kirihara|霧の車掌キリハラ|5|ya|jam|human 2a3a4a c8d0d
 nag|夜|川辺||hotarumaru|ホタルブネ|4|li|heal|fish 3a5a6a c8ffd0 e0ff5a eye=c crown=0 orb=1|灯籠の光を食べて、川の流れる先を照らす。|夏の川を下る光の舟/水の種族らしい長い体/夜の水辺でだけ光る|背に小さな船頭がいる/消えた願いを岸に返す|神秘|
 yok|夜|商店街|m2|zeniusa|ゼニウサギ|4|li|fast|beast f4c030 fff6d0 c8302a eye=v ear=2 tail=1 gem=1 sz=.75|閉めたレジの中で、おつりの一円玉を枕にしている。|お金にまつわる縁起物の獣/倒すと大金になる金色の体/まれに現れてすぐ逃げる|一円玉の枕でないと眠れない/跳ねた数だけ利子がつく|かわいい|
 kor|||e|tamatebako|タマテバコン|3|li|heal|chest 3a2a4a f0c0d0 e0a030 eye=o cheek=1|開けると煙が出る。少しだけ若返る煙らしい。|昔話の開けてはいけない箱/卵のように中身が分からない楽しみ/煙で仲間を癒す|若返る煙の量をまちがえる/組みひもがあいさつする|かわいい|
-dos|||v|toshigami|トシガミ様の門松丸|6|ki|atk|plant 3a8a4a e8f0c0 e0303a eye=v crown=1 horn=3 spike=4 sz=1.2|一年のはじまりに、町じゅうの玄関をノックしてまわる。|正月を運ぶ神と門松の姿/期間限定の行事で会える特別枠/竹のような鋭い一撃|ノックの回数で運勢を知らせる/松の葉で筆を作る|かっこいい|
+dos|||v|toshigami|カドマツマル|6|ki|atk|plant 3a8a4a e8f0c0 e0303a eye=v crown=1 horn=3 spike=4 sz=1.2|一年のはじまりに、町じゅうの玄関をノックしてまわる。|正月を運ぶ神と門松の姿/期間限定の行事で会える特別枠/竹のような鋭い一撃|ノックの回数で運勢を知らせる/松の葉で筆を作る|かっこいい|
 pok|||q|suzu|見える子スズ|3|li|heal|human f0f0ff ffe4d4 e0559a eye=o hair=3a2a3a hs=2 wep=book fem=1|妖怪が見えることを、だれにも話せずにいた女の子。|妖怪と話せる少女/人と妖怪の間をとりもつ役割/妖怪の困りごとを解くと加わる|妖怪の愚痴を帳面に書く/鈴の音で嘘が分かる|かわいい|
-zok|夜|神社|l|kyubi|九灯ノ大女将|7|hi|mage|human a81a3a fff0e4 ffc040 eye=c hair=f4e0b0 hs=1 robe=1 fem=1 ear=2 tail=1 crown=1 flame=1 wing=feather sz=1.2|千夜の宿の主。泊まった客の夢を、朝食の小鉢に出す。|人に化けた狐の頂点に立つ女主人/一定の条件で現れる伝説枠/妖しい炎の大魔法|夢を小鉢に盛りつける/尾の数だけ予約帳がある|美しい|
+zok|夜|神社|l|kyubi|キュウビ女将|7|hi|mage|human a81a3a fff0e4 ffc040 eye=c hair=f4e0b0 hs=1 robe=1 fem=1 ear=2 tail=1 crown=1 flame=1 wing=feather sz=1.2|千夜の宿の主。泊まった客の夢を、朝食の小鉢に出す。|人に化けた狐の頂点に立つ女主人/一定の条件で現れる伝説枠/妖しい炎の大魔法|夢を小鉢に盛りつける/尾の数だけ予約帳がある|美しい|
 `;
 const lookOf = s => { const [a, c1, c2, c3, ...o] = s.split(' '), l = L(a, '#' + c1, '#' + c2, '#' + c3); o.forEach(x => { let [k, v] = x.split('='); if (['hair', 'fc', 'lit'].includes(k)) v = '#' + v; else if (!isNaN(+v)) v = +v; if (v !== 0) l[k] = v; }); return l; };
 const TIMES4 = '朝昼夕夜';

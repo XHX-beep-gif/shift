@@ -9,7 +9,7 @@ const ASC = [
 const AFX = { atk: ['phys', 1.95, 11, 0, '裂天'], wall: ['guard', 1.5, 12, 1, '不壊陣'], heal: ['heal', 1.5, 14, 1, '慈光'], mage: ['mag', 1.5, 15, 1, '天響'], fast: ['multi', .72, 11, 0, '千影'], jam: ['stun', 1.45, 12, 0, '夢縛り'] };
 const ascSk = m => { const d = SP[m.sp], s = AFX[d.ro], k = m.as > 3 ? 1.2 : 1; return { n: `極意・${shN(d)}${s[4]}${m.as > 3 ? '・極' : ''}`, fx: s[0], pw: +(s[1] * k).toFixed(2), mp: s[2], all: s[3], el: d.el, as: 1 }; }, ascTr = m => m.as > 2 ? { mo: { cr: .08 }, ken: { pw: .08 }, go: { cut: .08 } }[m.path] || {} : {};
 /* 真の名：属性・道・体つきから、3つの候補 */
-const TNA = { hi: ['焔', '暁火', '朱天'], mi: ['蒼', '深潮', '白波'], ki: ['翠', '千年葉', '風芽'], li: ['曙', '白光', '黎明'], ya: ['玄', '宵闇', '月影'], mu: ['鋼', '無垢', '石心'] }, TNB = { mo: ['ヲ裂ク牙', 'ニ吼エル者', 'ノ先駆ケ'], ken: ['ヲ読ム瞳', 'ニ語ル者', 'ノ導キ手'], go: ['ヲ負ウ背', 'ニ立ツ者', 'ノ守リ手'] };
+const TNA = { hi: ['ほのお', '朝やけ', '太陽'], mi: ['大海', '深い海', '白波'], ki: ['大樹', '千年の森', '春風'], li: ['夜明け', '光', '朝日'], ya: ['夜空', '夕やみ', '月かげ'], mu: ['はがね', '雪原', '大岩'] }, TNB = { mo: ['のキバ', 'の遠ぼえ', 'の一番星'], ken: ['のヒトミ', 'の語り手', 'の道しるべ'], go: ['の大きな背', 'のとりで', 'の守り手'] };
 const tnL = m => { const d = SP[m.sp], h = lrH(m.sp + m.id); return [0, 1, 2].map(i => TNA[d.el][(h + i) % 3] + TNB[m.path || 'mo'][((h >>> 3) + i * 2) % 3]); };
 /* --- 強さ --- */
 { const u0 = unit; unit = (u, w) => { const x = u0(u, w), m = x.H ? null : u; if (!m?.as) return x; const k = 1 + m.as * .05; x.at *= k; x.df *= k; x.mg *= k; x.hp = x.mhp = Math.round(x.mhp * k); const T = ascTr(m); for (const i in T) x.T[i] = (x.T[i] || 0) + T[i]; if (T.cr) x.cr += T.cr; if (m.as > 1) x.sk = x.sk.concat(ascSk(m)); x.as = m.as; return x; }; }

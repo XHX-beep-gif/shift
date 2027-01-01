@@ -6,12 +6,12 @@ const mkId = (m, bi) => `w${m.k[0]}${String(m.mi).padStart(2, '0')}b${bi}`, tB =
 const BRH = new Set(BR.flatMap(([x, y]) => [x, y]).filter(i => SP[i] && isH(SP[i]))), OLD = {}; DEX.forEach(d => { if (d.nw !== 3 && !isH(d) && !d.mt && !BOSSID.includes(d.id) && d.r < 8) (OLD[d.k + d.r] ||= []).push(d.id); });
 /* 人は、特別な組み合わせがある人だけが力を貸せる */
 const canB = m => !isH(SP[m.sp]) || BRH.has(m.sp);
-/* ランクが上の子ほど、親のレベルの合計が必要 */
+/* 親のレベルの条件は、なし（lk はいつも0） */
 const bNeed = (d, A, B0) => { const u = d.r - Math.max(A.r, B0.r); return u <= 0 ? 20 : u === 1 ? 24 + d.r * 4 : u === 2 ? 40 + d.r * 6 : 60 + u * 12; };
 /* SSより上の親どうしなら、塔の主が生まれることがある */
 const KW = { tp: ['頂', '#2a2452'], sp: ['特別', '#c0392b'], mx: ['かけ合わせ', '#1f7fc4'], up: ['進化', '#b8600a'], fm: ['一族', '#2f8a4e'], rk: ['ランク上', '#7a3ab8'], ch: ['変わり種', '#b83a7a'], eq: ['親と同じ', '#566a74'] };
 kids = (a, b) => {
-  const A = SP[a.sp], B0 = SP[b.sp], o = [], sum = a.lv + b.lv, ad = (id, w, nd) => { const d = SP[id]; if (!d || o.some(x => x.id === id)) return; const n = nd ?? bNeed(d, A, B0); o.push({ id, w, nd: n, lk: sum < n ? 1 : 0, nw: G.dex[id]?.o ? 0 : 1 }); };
+  const A = SP[a.sp], B0 = SP[b.sp], o = [], sum = a.lv + b.lv, ad = (id, w, nd) => { const d = SP[id]; if (!d || o.some(x => x.id === id)) return; const n = nd ?? bNeed(d, A, B0); o.push({ id, w, nd: n, lk: 0, nw: G.dex[id]?.o ? 0 : 1 }); };
   BR.forEach(([x, y, z]) => { if ((x === a.sp && y === b.sp) || (y === a.sp && x === b.sp)) ad(z, 'sp', 20); });
   if (!isH(A) && !isH(B0)) {
     const [P, Q] = [A, B0].sort((x, y) => x.id < y.id ? -1 : 1), h = hs2(P.id + '+' + Q.id), mp = bdMo(P), mq = bdMo(Q), bp = bdBi(P), bq = bdBi(Q), t = Math.max(BODS[bp].t, BODS[bq].t), nt = Math.min(3, t + 1), same = (id, d) => id === d.id;
@@ -38,7 +38,7 @@ brdV = () => {
     h += `<div class="card"><b>${d.n}</b>　<small>${RO[d.ro][0]}・${szB(szOf(d))}${SZT[szOf(d)]}</small><p>${d.eco}</p>${c.lk ? `<p class="bad">親のレベルの合計が${c.nd}になると生まれる（今は${sum}）。</p>` : ''}</div>`;
     h += `<h4>受けつぐ技<small class="sr">${bS.length}／4</small></h4><div class="rw">${btn('bau', 'おまかせで選ぶ')}${bS.length ? btn('bcl', '選び直す') : ''}</div><div class="bsk">${S0.slice().sort((x, y) => bS.includes(y.n) - bS.includes(x.n)).slice(0, bAll ? 99 : 8).map(s => `<button data-a="bs:${esc(s.n)}" aria-pressed="${bS.includes(s.n)}"><b>${esc(s.n)}</b><small>${skD(s)}</small></button>`).join('')}</div>${S0.length > 8 && !bAll ? btn('bal', `技をもっと見る（あと${S0.length - 8}）`, 'w') : ''}`;
     ft = `<div class="bft">${btn('bgo', c.lk ? `合計Lv${c.nd}で生まれる` : `${d.n}を配合する`, 'go w', c.lk)}</div>`;
-  } else h += `<p>親を2体えらぶと、生まれる子の候補が出る。${brFr() ? 'はじめての1回だけは、親も手元に残る。' : '親は技を託して旅立つ。'}</p><div class="card"><b>生まれる子の決まり方</b><p>・かけ合わせ：片方の題材と、もう片方の体がまざる<br>・進化：もっと大きな姿になる<br>・一族：同じ一族の次の姿になる<br>・ランク上：親より上のランクの子<br>・特別：決まった二体だけの組み合わせ</p><p>ランクが上の子ほど、親のレベルの合計が必要。</p></div>`;
+  } else h += `<p>親を2体えらぶと、生まれる子の候補が出る。${brFr() ? 'はじめての1回だけは、親も手元に残る。' : '親は技を託して旅立つ。'}</p><div class="card"><b>生まれる子の決まり方</b><p>・かけ合わせ：片方の題材と、もう片方の体がまざる<br>・進化：もっと大きな姿になる<br>・一族：同じ一族の次の姿になる<br>・ランク上：親より上のランクの子<br>・特別：決まった二体だけの組み合わせ</p><p>親のレベルは、いくつでもいい。</p></div>`;
   sheet('配合', h + ft, { keep: 1, stay: 1, k: '#e0604a' });
 };
 /* 親えらび：名前で探す・並べかえ・しぼりこみ */

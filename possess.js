@@ -29,6 +29,6 @@ function pzEnd() { if (!pOn()) return; B.en.forEach(d => { const p = d.pz; if (!
 { const r0 = reap; reap = async () => { pzClean(); await r0(); }; const m0 = mend; mend = (u, x) => { if (u.pz?.ro === 'heal') return; m0(u, x); }; }
 /* 小さな姿を、敵の肩に浮かべる */
 const pzStep = () => B.en.forEach(d => { const p = d.pz; if (!p?.o || !d.o) return; p.o.position.set(d.o.position.x + Math.cos(tNow * 1.6) * (d.o.rw * .7 + .25), d.o.tp * .62 + Math.sin(tNow * 3) * .1, d.o.position.z + .35 + Math.sin(tNow * 1.6) * .3); p.o.rotation.y = Math.sin(tNow * 2) * .5; });
-/* 面影ノ座長：3ターンごとに面を付け替え、属性と弱点が変わる */
+/* オモカゲ座長：3ターンごとに面を付け替え、属性と弱点が変わる */
 const MSKE = ['hi', 'mi', 'ya', 'ki', 'li'];
 function maskTurn() { B.en.forEach(u => { if (!u.d.mask || u.hp <= 0 || u.tel || u.dn > 0 || B.rd % 3 !== 0) return; u.el = MSKE[(MSKE.indexOf(u.el) + 1) % 5]; burst(u.o, EL[u.el][1], 30, 1.6, 3); sfx('make'); say(`${u.n}は 「${EL[u.el][0]}」の面を付けた`); if (u.lb) { u.lb.remove(); addLb(u); B.fk = ''; syncB(); } }); }
