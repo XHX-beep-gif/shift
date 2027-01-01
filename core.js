@@ -5,7 +5,7 @@ let G = null;
 var newGame = (name, gift) => ({ v: VER, name, gift, t0: Date.now(), ts: 0, id: 10, q: 0, qc: {}, cnt: {}, hero: { lv: 20, xp: 0, pt: 57, bd: { pow: 0, def: 0, mag: 0 }, sk: [], eq: {} }, mo: [], party: [], gold: 300, coin: 50, mana: 60, mat: { herb: 3, wood: 4, stone: 4 }, it: { potion: 3, meat: 1 }, ft: {}, lib: [], keys: [], disks: [], eq: [], souls: [], dust: 0, med: { n: 1, l: 0, b: 0 }, medal: {}, gpt: 0, pity: {}, gates: [], gr: { lv: 0, pt: 0 }, mis: [], day0: null, dex: {}, cvs: {}, town: { farm: 1 }, time: 2, day: 0, bt: 0, seenW: {}, w: 'hub', used: [], titles: ['転生者'], title: '転生者', rk: [], cre: 0, plat: 0, stg: [], opt: { se: 1, bgm: 1, sh: 1, sp: 1 } });
 function migrate(g) { const d = newGame(g.name || '主人公', g.gift || 'all'); for (const k in d) if (g[k] === undefined) g[k] = d[k]; g.opt = { ...d.opt, ...g.opt }; g.hero = { ...d.hero, ...g.hero }; g.mo = g.mo.filter(m => SP[m.sp]); const hc = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#8a8a8a'; g.mo.forEach(m => { if (m.cc) m.cc = m.cc.map(hc); }); g.rk.forEach(r => r.c = hc(r.c)); g.v = VER; return g; }
 const mo = id => G.mo.find(m => m.id === id), nmOf = m => m === 'u' ? G.name : m.nm || SP[m.sp].n;
-const rkN = r => r < 9 ? RK[r] : G.rk[r - 9]?.n || 'SS', rkC = r => r < 9 ? RKC[Math.max(0, r)] : G.rk[r - 9]?.c || '#d0a000', maxR = () => 8 + G.rk.length;
+const RN0 = RK.length, rkN = r => r < RN0 ? RK[r] : G.rk[r - RN0]?.n || RK[RN0 - 1], rkC = r => r < RN0 ? RKC[Math.max(0, r)] : G.rk[r - RN0]?.c || RKC[RN0 - 1], maxR = () => RN0 - 1 + G.rk.length;
 const see = (id, o) => { const d = G.dex[id] ||= {}; d.s = 1; if (o && !d.o) { d.o = 1; return true; } };
 var cnt = (k, n = 1) => { G.cnt[k] = (G.cnt[k] || 0) + n; G.mis.forEach(m => { if (m.k === k) m.p = Math.min(m.n, m.p + n); }); G.day0?.l.forEach(m => { if (m.k === k) m.p = Math.min(m.n, m.p + n); }); questTick(); };
 const chap = () => QST[Math.min(G.q, QST.length - 1)].ch;
@@ -15,7 +15,7 @@ function monLook(m, w) { const d = SP[m.sp]; let l = m.cc ? { ...d.look, c: m.cc
 const eqOf = (u, s) => u.eq?.[s] ? G.eq.find(e => e.id === u.eq[s]) : null, soulOf = id => G.souls.find(s => s.id === id), diskOf = id => G.disks.find(d => d.id === id);
 /* --- 能力値（書は1ポイントごとに少しずつ伸びる） --- */
 const BPT = { pow: { at: .006 }, def: { df: .005, hp: .004 }, mag: { mg: .006 } };
-const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + SP[m.sp].r * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5), pwr = r => Math.pow(1.5, r);
+const need = lv => Math.round(14 * Math.pow(1.13, lv)), capLv = m => Math.min(99, 30 + SP[m.sp].r * 5 + (m.pl || 0) * 2 + (m.ev || 0) * 5); let pwr = r => Math.pow(1.5, r);
 const add = (T, o, k = 1) => { for (const i in o) if (typeof o[i] === 'number') T[i] = (T[i] || 0) + o[i] * k; };
 function traits(u, w) {
   const T = {}, S = []; for (const b in BOARD) { add(T, BPT[b], u.bd?.[b] || 0); BOARD[b][1].forEach(([n, o]) => { if ((u.bd?.[b] || 0) >= n) o.sk ? S.push(o.sk) : add(T, o); }); }
@@ -25,7 +25,7 @@ function traits(u, w) {
   if (w === 'rpg') add(T, { at: .12, df: .12 }); if (w === 'gate') add(T, { cr: .12 }); if (w === 'mix') add(T, { sc: .06 }); if (w === 'eat') add(T, { vam: .08 }); return { T, S, E };
 }
 const cvSkill = (d, w) => { if (!w || w === d.k || !CV[w]) return null; const s = RSK[d.ro][0]; return { n: CV[w].f[d.ro] + 'の技', fx: s[0], pw: s[1] * 1.3, mp: s[2] + 3, all: d.ro === 'mage' || d.ro === 'heal' ? 1 : 0, el: d.el, cv: 1 }; };
-const uRank = m => Math.min(maxR(), SP[m.sp].r + (m.ev || 0) + (m.rkx || 0) + ((m.disk || []).some(i => diskOf(i)?.k === 'sho') ? 1 : 0));
+let uRank = m => Math.min(maxR(), SP[m.sp].r + (m.ev || 0) + (m.rkx || 0) + ((m.disk || []).some(i => diskOf(i)?.k === 'sho') ? 1 : 0));
 function unit(u, w = W?.k) {
   const H = u === 'u' || u === G.hero, m = H ? G.hero : u, d = H ? { ro: 'atk', el: 'li', k: 'isk' } : SP[m.sp], { T, S, E } = traits(m, w), r = H ? 5 + chap() * .42 + G.rk.length * .5 : uRank(m), z = H ? [1.25, 1.15, 1.1, 1.15, 1.2] : RO[d.ro][1], k = pwr(r) * (1 + .085 * (m.lv - 1)) * (1 + (m.pl || 0) * .015) * (1 + (m.ev || 0) * .12);
   if (T.low && r <= 3) add(T, { at: T.low, df: T.low, mg: T.low, sp: T.low, hp: T.low }); if (T.hi && r >= 5) add(T, { at: T.hi, mg: T.hi }); if (m.path) add(T, { mo: { at: .15 }, ken: { mg: .15 }, go: { df: .15, hp: .1 } }[m.path], m.ev);

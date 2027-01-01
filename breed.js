@@ -8,7 +8,8 @@ const BRH = new Set(BR.flatMap(([x, y]) => [x, y]).filter(i => SP[i] && isH(SP[i
 const canB = m => !isH(SP[m.sp]) || BRH.has(m.sp);
 /* ランクが上の子ほど、親のレベルの合計が必要 */
 const bNeed = (d, A, B0) => { const u = d.r - Math.max(A.r, B0.r); return u <= 0 ? 20 : u === 1 ? 24 + d.r * 4 : u === 2 ? 40 + d.r * 6 : 60 + u * 12; };
-const KW = { sp: ['特別', '#c0392b'], mx: ['かけ合わせ', '#1f7fc4'], up: ['進化', '#b8600a'], fm: ['一族', '#2f8a4e'], rk: ['ランク上', '#7a3ab8'], ch: ['変わり種', '#b83a7a'], eq: ['親と同じ', '#566a74'] };
+/* SSより上の親どうしなら、塔の主が生まれることがある */
+const KW = { tp: ['頂', '#2a2452'], sp: ['特別', '#c0392b'], mx: ['かけ合わせ', '#1f7fc4'], up: ['進化', '#b8600a'], fm: ['一族', '#2f8a4e'], rk: ['ランク上', '#7a3ab8'], ch: ['変わり種', '#b83a7a'], eq: ['親と同じ', '#566a74'] };
 kids = (a, b) => {
   const A = SP[a.sp], B0 = SP[b.sp], o = [], sum = a.lv + b.lv, ad = (id, w, nd) => { const d = SP[id]; if (!d || o.some(x => x.id === id)) return; const n = nd ?? bNeed(d, A, B0); o.push({ id, w, nd: n, lk: sum < n ? 1 : 0, nw: G.dex[id]?.o ? 0 : 1 }); };
   BR.forEach(([x, y, z]) => { if ((x === a.sp && y === b.sp) || (y === a.sp && x === b.sp)) ad(z, 'sp', 20); });
@@ -17,7 +18,8 @@ kids = (a, b) => {
     [[mp, bq], [mq, bp]].forEach(([m, i]) => { const id = mkId(m, i); if (!same(id, P) && !same(id, Q)) ad(id, 'mx'); });
     [P, Q].forEach(d => { if (d.fam && d.gt !== 'h') { const n = DEX.find(x => x.fam === d.fam && x.st === d.st + 1); if (n) ad(n.id, 'fm'); } });
     ad(mkId(mp, tB[nt][h % tB[nt].length]), 'up'); ad(mkId(mq, tB[nt][(h >>> 5) % tB[nt].length]), 'up');
-    const r = Math.min(7, Math.max(A.r, B0.r) + 1), L = OLD[P.k + r] || OLD[Q.k + r]; if (L) ad(L[(h >>> 3) % L.length], 'rk');
+    const r = Math.min(7, Math.max(Math.min(A.r, 7), Math.min(B0.r, 7)) + 1), L = OLD[P.k + r] || OLD[Q.k + r]; if (L) ad(L[(h >>> 3) % L.length], 'rk');
+    { const u = Math.min(uRank(a), uRank(b)), R = Math.min(13, u + 1); if (u >= 8) ad(TOP[R][(h >>> 2) % TOP[R].length], 'tp', 120 + (R - 9) * 15); }
     const k = (h >>> 7) % 2 ? mp.k : mq.k, c = MOI[k][(mp.mi + mq.mi + 1 + (h >>> 4) % 9) % 62]; ad(mkId(c, (h >>> 6) % 2 ? bp : bq), 'ch');
   }
   /* 何も生まれない組み合わせは作らない：いちばん条件のやさしい1体は、かならず生まれる */
