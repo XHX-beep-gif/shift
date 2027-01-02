@@ -79,6 +79,6 @@ function lxPart(k, l, b) {
 { const s0 = startBattle; startBattle = async (es, o = {}) => { const d = es[0] && SP[es[0].id], nw = d && !G.dex[d.id]?.s, show = d && !o.fast && !o.score && !inB && (o.boss || d.r >= 6 || nw && G.q > 2); const p = s0(es, o); if (show && inB) setTimeout(() => { if (!B || !$('#bt') || $('#bt').hidden) return; const e = document.createElement('div'); e.className = 'spl' + (o.boss ? ' bs' : ''); e.style.setProperty('--c', KT[d.k].c); e.innerHTML = `<small>${ttB(d)}</small><b>${B.en[0]?.n || d.n}</b>${rkB(B.en[0]?.r !== undefined && !o.boss ? Math.round(B.en[0].rr) : d.r, d)}`; $('#bt').append(e); setTimeout(() => e.remove(), 2600); }, 950); return p; }; }
 
 /* 1体ずつ書きおろした話（あれば、使いまわしの文のかわりに出す） */
-function loreI(d) { const m = d.m; return m && LOREI[m.k]?.[m.mi]?.[LOREIA.indexOf(BODS[d.bi].a)] || m && LOREJ[m.k]?.[m.mi]?.[LOREJA.indexOf(BODS[d.bi].a)] || ''; }
+function loreI(d) { const m = d.m; return m && LOREI[m.k]?.[m.mi]?.[LOREIA.indexOf(BODS[d.bi].a)] || m && LOREJ[m.k]?.[m.mi]?.[LOREJA.indexOf(BODS[d.bi].a)] || m && LORET[m.k]?.[m.mi]?.[LORETA.indexOf(BODS[d.bi].a)] || ''; }
 /* 町の人は、間がらの話もしてくれる */
 { const tkL0 = tkL; tkL = id => { const L0 = tkL0(id), d = SP[id]; if (!L0 || d?.nw !== 3 || !d.hm || !d.J) return L0; const r = pplR(d); return r ? [...L0, tkMk(d, r.split('。').filter(Boolean).map(x => x + '。').join('/'))] : L0; }; }
