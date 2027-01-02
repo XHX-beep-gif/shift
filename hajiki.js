@@ -112,6 +112,6 @@ MNU.push(['haj', 'はじき座', '#b03a7a', WQ.yok]);
 ACH.push(['hj1', 'はじめの一打', 'はじき座で1回勝つ', 1, C$('hj'), { mat: { star: 2 } }], ['hj20', '座長代理', 'はじき座の20の舞台すべてに勝つ', 20, () => Object.keys(G.hj?.c || {}).length, { cns: { t: 5, s: 2 }, mat: { star: 20 } }, 'はじきの座長'], ['uk1', '運のいい子', '運極を1種つくる', 1, C$('ukg'), { cns: { t: 3, s: 1 }, mat: { star: 10 } }, '運にすかれた人'], ['uk5', '五つ星の運', '運極を5種つくる', 5, C$('ukg'), { cns: { t: 8, s: 3 }, mat: { star: 30 } }]);
 /* ===== 更新のお祝い：更新ごとに小さく、10回ごとに大きく。受け取り箱に入り、番号ごとに1回だけ =====
  更新したら APN を1つ増やす */
-const APN = 35, upR = n => n % 50 === 0 ? { cns: { t: 30, s: 10 }, med: ['s', 1], mat: { star: 50 }, arn: 50 } : n % 10 === 0 ? { cns: { t: 10, s: 2 }, med: ['t', 1], mat: { star: 15 } } : { med: ['n', 3], mat: { star: 1 } };
+const APN = 36, upR = n => n % 50 === 0 ? { cns: { t: 30, s: 10 }, med: ['s', 1], mat: { star: 50 }, arn: 50 } : n % 10 === 0 ? { cns: { t: 10, s: 2 }, med: ['t', 1], mat: { star: 15 } } : { med: ['n', 3], mat: { star: 1 } };
 function upGive() { const a = Math.max(G.upn ?? APN - 1, APN - 40); for (let n = a + 1; n <= APN; n++) addBox('up' + n, n % 10 ? `更新${n}回目のお祝い` : `更新${n}回目　キリ番のお祝い`, upR(n)); if (!(G.upn >= APN)) G.upn = APN; }
 { const n0 = newDay; newDay = () => { n0(); if (G?.box && G.bxd) upGive(); }; }
